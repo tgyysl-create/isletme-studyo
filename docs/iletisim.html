@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İletişim · İşletme Stüdyo</title>
+<meta name="description" content="İşletme Stüdyo i̇letişim.">
+<meta name="theme-color" content="#1F1B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234F46E5'/%3E%3Crect x='9' y='11' width='22' height='19' rx='4' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M9 17h22' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='25.5' cy='24' r='3.2' fill='%23D9F99D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#4F46E5"/><rect x="9" y="11" width="22" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M9 17h22" stroke="#fff" stroke-width="2.6"/><circle cx="25.5" cy="24" r="3.2" fill="#D9F99D"/></svg>
+      İşletme Stüdyo
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="index.html#ozellikler">Özellikler</a>
+      <a href="index.html#yapay-zeka">Yapay zekâ</a>
+      <a href="index.html#paketler">Paketler</a>
+      <a href="index.html#sss">SSS</a>
+      <a href="iletisim.html" aria-current="page">İletişim</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="doc-head"><div class="wrap" style="max-width:780px"><h1>İletişim</h1><p>Soru, öneri, hata bildirimi ya da iş birliği için bize yaz.</p></div></section>
+<div class="doc" style="max-width:1080px">
+
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h2{margin-top:0;font-size:22px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px;margin:8px 0 16px}
+.mail a{font-weight:600;overflow-wrap:anywhere;flex:1}
+.copy{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--muted);font-size:15px}
+.list b{color:var(--ink)}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:140px;resize:vertical}
+.form .btn{margin-top:18px;width:100%;justify-content:center}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.test{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(24px,4vw,40px);margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.test h2{color:#fff;margin-top:0}
+.test p{color:#C9C6D9}
+.test ol{color:#E5E3F0;margin:0;padding-left:1.2em}
+.test li{margin-bottom:8px}
+@media(max-width:820px){.cgrid,.test{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="cgrid">
+  <div class="card">
+    <h2>E-posta</h2>
+    <p style="color:var(--muted)">Tüm talepler için en hızlı yol e-posta.</p>
+    <div class="mail"><a href="mailto:eposta@alanadiniz.com">eposta@alanadiniz.com</a><button class="copy" type="button" id="copy">Kopyala</button></div>
+    <ul class="list">
+      <li><b>Yanıt süresi:</b> genellikle 1–2 iş günü</li>
+      <li><b>Veri silme:</b> <a href="veri-silme.html">Veri silme talimatları</a></li>
+      <li><b>Gizlilik soruları:</b> <a href="gizlilik.html">Gizlilik politikası</a></li>
+      <li><b>Geliştirici:</b> Tugay</li>
+    </ul>
+  </div>
+  <form class="card form" id="form" novalidate>
+    <h2>Mesaj gönder</h2>
+    <label for="ad">Adın</label>
+    <input id="ad" name="ad" autocomplete="name" required>
+    <label for="eposta">E-posta adresin</label>
+    <input id="eposta" name="eposta" type="email" autocomplete="email" required>
+    <label for="konu">Konu</label>
+    <select id="konu" name="konu">
+      <option>Genel soru</option>
+      <option>Test kullanıcısı olmak istiyorum</option>
+      <option>Hata bildirimi</option>
+      <option>Öneri</option>
+      <option>Paketler ve ödeme</option>
+      <option>Veri silme talebi</option>
+      <option>İş birliği</option>
+    </select>
+    <label for="mesaj">Mesajın</label>
+    <textarea id="mesaj" name="mesaj" required></textarea>
+    <button class="btn btn-purple" type="submit">E-posta uygulamasında aç</button>
+    <p class="hint" id="hint">Gönder'e bastığında mesajın, cihazındaki e-posta uygulamasında hazır olarak açılır.</p>
+  </form>
+</div>
+
+<section class="test" id="test">
+  <div>
+    <h2>Test kullanıcısı ol</h2>
+    <p>İşletme Stüdyo şu an Google Play'de kapalı test aşamasında. Uygulamayı herkesten önce dene, geri bildirimlerinle şekillendir. Test süresince Başlangıç paketini ücretsiz kullanabilirsin.</p>
+  </div>
+  <ol>
+    <li><strong>eposta@alanadiniz.com</strong> adresine "Test kullanıcısı" konulu bir e-posta gönder.</li>
+    <li>Google Play'de kullandığın Gmail adresini ve işletmenin türünü yaz.</li>
+    <li>Sana gelen test bağlantısından uygulamayı Google Play'den indir.</li>
+  </ol>
+</section>
+<script>
+{
+const mail="eposta@alanadiniz.com";
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail);b.textContent='Kopyalandı';}catch(e){b.textContent='Seçip kopyala';}setTimeout(()=>b.textContent='Kopyala',2000);});
+const f=document.getElementById('form'),h=document.getElementById('hint');
+if(location.hash==='#test')document.getElementById('konu').value='Test kullanıcısı olmak istiyorum';
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const ad=f.ad.value.trim(),ep=f.eposta.value.trim(),k=f.konu.value,m=f.mesaj.value.trim();
+  if(!ad||!ep||!m){h.textContent='Lütfen adını, e-posta adresini ve mesajını yaz.';h.style.color='#B91C1C';return;}
+  const body=m+"\n\n—\n"+ad+"\n"+ep;
+  location.href="mailto:"+mail+"?subject="+encodeURIComponent("[İşletme Stüdyo] "+k)+"&body="+encodeURIComponent(body);
+  h.style.color='';h.textContent='E-posta uygulaman açılmadıysa mesajını doğrudan '+mail+' adresine gönderebilirsin.';
+});
+}
+</script>
+
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#4F46E5"/><rect x="9" y="11" width="22" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M9 17h22" stroke="#fff" stroke-width="2.6"/><circle cx="25.5" cy="24" r="3.2" fill="#D9F99D"/></svg>
+        İşletme Stüdyo
+      </a>
+      <p>Küçük işletmeler için Instagram yönetim uygulaması.</p>
+    </div>
+    <div>
+      <h4>Uygulama</h4>
+      <a href="index.html#ozellikler">Özellikler</a>
+      <a href="index.html#paketler">Paketler</a>
+      <a href="index.html#sss">Sık sorulan sorular</a>
+      <a href="iletisim.html">İletişim</a>
+    </div>
+    <div>
+      <h4>Yasal</h4>
+      <a href="gizlilik.html">Gizlilik politikası</a>
+      <a href="kosullar.html">Kullanım koşulları</a>
+      <a href="veri-silme.html">Veri silme talimatları</a>
+    </div>
+    <p class="legal">© 2026 İşletme Stüdyo. Instagram, Meta Platforms, Inc.'in ticari markasıdır. İşletme Stüdyo, Meta ile bağlantılı değildir ve Meta tarafından desteklenmemektedir. Google Play, Google LLC'nin ticari markasıdır.</p>
+  </div>
+</footer>
+</body>
+</html>
