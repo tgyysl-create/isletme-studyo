@@ -57,12 +57,12 @@ textarea{min-height:140px;resize:vertical}
   <div class="card">
     <h2>E-posta</h2>
     <p style="color:var(--muted)">Tüm talepler için en hızlı yol e-posta.</p>
-    <div class="mail"><a href="mailto:eposta@alanadiniz.com">eposta@alanadiniz.com</a><button class="copy" type="button" id="copy">Kopyala</button></div>
+    <div class="mail"><a href="mailto:destek@isletmestudyo.com">destek@isletmestudyo.com</a><button class="copy" type="button" id="copy">Kopyala</button></div>
     <ul class="list">
       <li><b>Yanıt süresi:</b> genellikle 1–2 iş günü</li>
       <li><b>Veri silme:</b> <a href="veri-silme.html">Veri silme talimatları</a></li>
       <li><b>Gizlilik soruları:</b> <a href="gizlilik.html">Gizlilik politikası</a></li>
-      <li><b>Geliştirici:</b> Tugay</li>
+      <li><b>Geliştirici:</b> Tugay Uysal</li>
     </ul>
   </div>
   <form class="card form" id="form" novalidate>
@@ -94,14 +94,14 @@ textarea{min-height:140px;resize:vertical}
     <p>İşletme Stüdyo şu an Google Play'de kapalı test aşamasında. Uygulamayı herkesten önce dene, geri bildirimlerinle şekillendir. Test süresince Başlangıç paketini ücretsiz kullanabilirsin.</p>
   </div>
   <ol>
-    <li><strong>eposta@alanadiniz.com</strong> adresine "Test kullanıcısı" konulu bir e-posta gönder.</li>
+    <li><strong>destek@isletmestudyo.com</strong> adresine "Test kullanıcısı" konulu bir e-posta gönder.</li>
     <li>Google Play'de kullandığın Gmail adresini ve işletmenin türünü yaz.</li>
     <li>Sana gelen test bağlantısından uygulamayı Google Play'den indir.</li>
   </ol>
 </section>
 <script>
 {
-const mail="eposta@alanadiniz.com";
+const mail="destek@isletmestudyo.com";
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail);b.textContent='Kopyalandı';}catch(e){b.textContent='Seçip kopyala';}setTimeout(()=>b.textContent='Kopyala',2000);});
 const f=document.getElementById('form'),h=document.getElementById('hint');
