@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşletme Stüdyo</title>
-<meta name="description" content="İşletme Stüdyo: kafe, butik ve kuaför gibi küçük işletmeler için Instagram yönetim uygulaması. Paylaşım planla, istatistikleri gör, yorumları tek yerden yanıtla, yapay zekâdan açıklama ve hashtag önerisi al.">
+<meta name="description" content="İşletme Stüdyo: küçük işletmeler için Instagram yönetim uygulaması. Paylaşım planla, istatistikleri gör, yorumları yanıtla; yapay zekâ ile açıklama yaz, ürün fotoğrafından reklam görseli ve tanıtım videosu üret.">
 <meta name="theme-color" content="#1F1B2E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234F46E5'/%3E%3Crect x='9' y='11' width='22' height='19' rx='4' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M9 17h22' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='25.5' cy='24' r='3.2' fill='%23D9F99D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@
       <a href="#yapay-zeka">Yapay zekâ</a>
       <a href="#paketler">Paketler</a>
       <a href="#sss">SSS</a>
+      <a href="ajans.html">Ajanslar</a>
       <a href="iletisim.html">İletişim</a>
       <a href="panel/" class="nav-giris">Giriş yap</a>
     </nav>
@@ -211,6 +212,21 @@
         <h3>Paylaşım bildirimleri</h3>
         <p>Paylaşımın yayınlandığında ya da bir sorun çıktığında anında haber al.</p>
       </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Bilgisayardan da kullan</h3>
+        <p>Aynı hesapla <a href="panel/">web panelinden</a> giriş yap. Telefonda ne varsa bilgisayarda da aynısı.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Hikâye müzik hatırlatıcısı</h3>
+        <p>Müzik eklemek istediğin hikâyeler için saatinde hatırlatır, tek dokunuşla Instagram'da açar.</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Ajanslar için</h3>
+        <p>Birden fazla markayı tek hesaptan yönet. <a href="ajans.html">Ajans paketlerine göz at</a>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -259,6 +275,60 @@
     </div>
   </div>
 </section>
+
+<style>
+.studyo{background:var(--navy);color:#fff}
+.studyo .intro{color:#C9C6D9}
+.akis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:stretch}
+.kare{border-radius:20px;padding:18px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:12px}
+.kare .gor{border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
+.kare .gor small{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:4px 10px;border-radius:99px}
+.g1{background:#fff}
+.g2{background:linear-gradient(160deg,#FDE68A 0%,#F59E0B 35%,#4D7C0F 100%)}
+.g3{background:linear-gradient(160deg,#1E3A8A,#6366F1 60%,#A5B4FC)}
+.kare h3{margin:0;font-size:17px}
+.kare p{margin:0;color:#C9C6D9;font-size:14.5px}
+.toplu{margin-top:28px;border-radius:20px;padding:22px 24px;background:var(--lime);color:var(--navy);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.toplu code{display:block;background:#fff;border-radius:12px;padding:14px 16px;font:500 15px/1.5 Inter,sans-serif;color:var(--ink)}
+.sektor{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sektor span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:7px 14px;font-size:14px;color:#E0E7FF}
+@media(max-width:860px){.akis{grid-template-columns:minmax(0,1fr)}.toplu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band studyo" id="studyo">
+  <div class="wrap">
+    <span class="pill"><i></i>Premium · Yapay zekâ stüdyosu</span>
+    <h2>Ürün fotoğrafını çek, reklamını yapay zekâ çeksin</h2>
+    <p class="intro">Elindeki sade ürün fotoğrafından mankenli çekim, reklam görseli ve kısa tanıtım videosu üret. Hangi fikrin işine yarayacağına yapay zekâ yönetmen karar verir; ürünün logosu, rengi ve şekli olduğu gibi kalır.</p>
+    <div class="akis" aria-label="Örnek üretim akışı">
+      <div class="kare">
+        <div class="gor g1">👗<small>Senin fotoğrafın</small></div>
+        <h3>1. Fotoğrafı yükle</h3>
+        <p>Beyaz fonda bir elbise, bir kahve, bir tabak yemek… Telefonla çekilmiş olması yeterli.</p>
+      </div>
+      <div class="kare">
+        <div class="gor g2">🌿<small>Gönderi · Hikâye</small></div>
+        <h3>2. Yönetmen fikri seçer</h3>
+        <p>Elbiseyi bir mankene giydirip zeytin bahçesinde çeker, içeceği buzlu bir reklam karesine koyar. Fiyat ya da kampanya yazısını da ekler.</p>
+      </div>
+      <div class="kare">
+        <div class="gor g3">🎬<small>8 sn video</small></div>
+        <h3>3. İstersen videoya çevir</h3>
+        <p>Önce videonun ilk karesini görürsün. Beğenirsen tanıtım videosu olur; beğenmezsen başka sahne iste.</p>
+      </div>
+    </div>
+    <div class="toplu">
+      <div>
+        <h3 style="margin:0 0 6px">Toplu üretim: haftanın içeriği tek seferde</h3>
+        <p style="margin:0">En fazla 10 fotoğraf yükle, ne istediğini yaz. Yapay zekâ kurguyu hazırlar, sen onaylarsın; bitince bildirim gelir, hepsini tek dokunuşla haftalara yayarsın.</p>
+      </div>
+      <code>"3 gönderi, 2 hikâye, 1 video.<br>Cumartesi %20 indirim var."</code>
+    </div>
+    <div class="sektor">
+      <span>Giyim ve tesettür</span><span>Kafe ve restoran</span><span>Pastane</span><span>Kozmetik</span><span>Takı ve aksesuar</span><span>Kuaför ve güzellik</span><span>Emlak</span><span>Otomotiv</span><span>Spor salonu</span><span>Yerel ürünler</span><span>Turizm</span>
+    </div>
+  </div>
+</section>
+
 
 <style>
 .who{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -315,31 +385,35 @@
       <div class="plan pop">
         <span class="badge">Yapay zekâ ile</span>
         <h3>Pro</h3>
-        <div class="price">Yakında</div>
+        <div class="price">799 TL <small>/ ay</small></div>
         <p class="desc">Planlamayı yapay zekâya bırakmak isteyen işletmeler için.</p>
         <ul>
           <li>Başlangıç paketindeki her şey</li>
-          <li>Daha yüksek paylaşım limiti</li>
+          <li>Ayda 100 planlı paylaşım</li>
           <li>Fotoğrafa göre açıklama ve hashtag önerisi</li>
           <li>En iyi saat ve konum önerisi</li>
           <li>Toplu plan: içerikleri haftalara yayma</li>
+          <li>Web paneli: bilgisayardan da yönet</li>
         </ul>
         <a class="btn btn-lime" href="iletisim.html#test">Haber ver</a>
       </div>
       <div class="plan">
         <h3>Premium</h3>
-        <div class="price">Yakında</div>
+        <div class="price">3.399 TL <small>/ ay</small></div>
         <p class="desc">İçeriği de yapay zekâyla üretmek isteyenler için.</p>
         <ul>
           <li>Pro paketindeki her şey</li>
-          <li>Yapay zekâ ile fotoğraf üretimi</li>
-          <li>Yapay zekâ ile video üretimi</li>
-          <li>Yapay zekâ ile hikâye üretimi</li>
+          <li>Ayda 150 planlı paylaşım</li>
+          <li>Yapay zekâ stüdyosu: ayda 120 görsel (gönderi ya da hikâye)</li>
+          <li>Ayda 20 tanıtım videosu</li>
+          <li>Mankenli çekim ve reklam görseli</li>
+          <li>Toplu üretim ve üretim bildirimleri</li>
         </ul>
         <a class="btn btn-purple" href="iletisim.html#test">Haber ver</a>
       </div>
     </div>
-    <p class="fine">Pro ve Premium paketlerin fiyatları ve limitleri uygulama yayına girmeden önce açıklanacak. Ücretli aboneliklerin ödemesi Google Play üzerinden alınır.</p>
+    <p class="fine">Fiyatlar aylıktır ve KDV dahildir. Ücretli aboneliklerin ödemesi Google Play üzerinden alınır; istediğin zaman iptal edebilirsin. Yapay zekâ hakları her ay yenilenir, kullanılmayan haklar devretmez. Üretim teknik bir sebeple tamamlanamazsa hakkın iade edilir.<br>
+    Birden fazla marka mı yönetiyorsun? <a href="ajans.html">Ajans paketlerine bak</a>.</p>
   </div>
 </section>
 
@@ -378,6 +452,11 @@
     <details><summary>Yapay zekâ benim yerime paylaşım yapar mı?</summary><p>Yapay zekâ yalnızca öneri ve plan hazırlar. Sen onaylamadan hiçbir içerik takvime eklenmez ve yayınlanmaz.</p></details>
     <details><summary>Ücretsiz paketin süre sınırı var mı?</summary><p>Hayır. Başlangıç paketi süresiz ücretsizdir. Ayda 20 planlı paylaşım ve 1 marka sınırı vardır.</p></details>
     <details><summary>Hesabımı ve verilerimi nasıl silerim?</summary><p>Uygulamanın Ayarlar bölümünden hesabını silebilir ya da bize e-posta ile ulaşabilirsin. Ayrıntılar <a href="veri-silme.html">Veri silme talimatları</a> sayfasında.</p></details>
+    <details><summary>Bilgisayardan kullanabilir miyim?</summary><p>Evet. <a href="panel/">www.isletmestudyo.com/panel</a> adresinden uygulamadaki hesabınla giriş yapabilirsin. Takvim, planlama, istatistikler ve yapay zekâ stüdyosu web panelinde de var. Anlık bildirimler yalnızca telefon uygulamasında gelir.</p></details>
+    <details><summary>Yapay zekânın ürettiği görseller kime ait?</summary><p>Ürettiğin görselleri ve videoları kendi işletmen için dilediğin gibi kullanabilirsin; indirip başka yerlerde de paylaşabilirsin. Üretimlerde gerçek ya da ünlü kişiler kullanılmaz, mankenler tamamen hayalîdir. Instagram'ın yapay zekâ içerik etiketleme kurallarına uymak senin sorumluluğundadır.</p></details>
+    <details><summary>Ürünüm farklı görünür mü?</summary><p>Yapay zekâya ürünün logosunu, rengini, desenini ve şeklini değiştirmemesi söylenir. Yine de her üretimi paylaşmadan önce kontrol etmeni öneririz; beğenmediğin bir sonucu tekrar üretebilirsin.</p></details>
+    <details><summary>Yapay zekâ hakkım bitince ne olur?</summary><p>Haklar her ayın başında yenilenir. Ay bitmeden hakkın biterse planlama ve paylaşım çalışmaya devam eder; yalnızca yeni üretim yapılamaz. Teknik bir hata yüzünden tamamlanamayan üretimler hakkından düşmez.</p></details>
+    <details><summary>Ajanslar için paket var mı?</summary><p>Evet. Birden fazla markayı yöneten ajanslar ve sosyal medya uzmanları için 5 ve 10 markalık paketler var. Ayrıntılar <a href="ajans.html">Ajanslar</a> sayfasında.</p></details>
     <details><summary>iPhone sürümü olacak mı?</summary><p>İlk olarak Android sürümü Google Play'de yayınlanacak. iOS sürümü için talebi takip ediyoruz.</p></details>
   </div>
 </section>
@@ -398,6 +477,8 @@
       <a href="#paketler">Paketler</a>
       <a href="#sss">Sık sorulan sorular</a>
       <a href="iletisim.html">İletişim</a>
+      <a href="ajans.html">Ajanslar</a>
+      <a href="panel/">Web paneli</a>
     </div>
     <div>
       <h4>Yasal</h4>
