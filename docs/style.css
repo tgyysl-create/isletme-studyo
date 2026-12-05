@@ -68,3 +68,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#ECEBF3;font-weight:600}
+
+.nav a.nav-giris{background:var(--lime);color:var(--navy);font-weight:600}
+.nav a.nav-giris:hover{background:#ecfccb;color:var(--navy)}
