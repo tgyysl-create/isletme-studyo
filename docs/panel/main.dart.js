@@ -36459,7 +36459,7 @@ b6G(){var s=0,r=A.o(t.b5),q,p,o
 var $async$b6G=A.k(function(a,b){if(a===1)return A.l(b,r)
 for(;;)switch(s){case 0:o=A
 s=3
-return A.f($.bq().eV("mesajlar").oP().vk("olusturma",!1).KT(100),$async$b6G)
+return A.f($.bq().eV("uye_mesajlari").oP().vk("olusturma",!1).KT(100),$async$b6G)
 case 3:p=o.dH(b,!0,t.a)
 $.b7V().sp(new A.aC(p,new A.b6H(),A.a2(p).i("aC<1>")).gI(0))
 q=p
@@ -36471,7 +36471,7 @@ Dv(){var s=0,r=A.o(t.H),q=1,p=[],o,n,m
 var $async$Dv=A.k(function(a,b){if(a===1){p.push(b)
 s=q}for(;;)switch(s){case 0:q=3
 s=6
-return A.f($.bq().eV("mesajlar").qy("id").hn("okundu",!1).KT(100),$async$Dv)
+return A.f($.bq().eV("uye_mesajlari").qy("id").hn("okundu",!1).KT(100),$async$Dv)
 case 6:o=b
 $.b7V().sp(J.bC(o))
 q=1
@@ -36511,7 +36511,7 @@ b5l(){var s=0,r=A.o(t.b5),q,p=2,o=[],n,m,l,k
 var $async$b5l=A.k(function(a,b){if(a===1){o.push(b)
 s=p}for(;;)switch(s){case 0:p=4
 s=7
-return A.f($.bq().eV("mesajlar").oP().hn("kutlama",!0).aTZ("olusturma").KT(3),$async$b5l)
+return A.f($.bq().eV("uye_mesajlari").oP().hn("kutlama",!0).aTZ("olusturma").KT(3),$async$b5l)
 case 7:n=b
 m=A.dH(n,!0,t.a)
 q=m
