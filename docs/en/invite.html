@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invite · İşletme Stüdyo</title>
+<meta name="description" content="A business invited you to İşletme Stüdyo: join with the invite code and get 30 days of Pro free.">
+<meta name="theme-color" content="#1F1B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234F46E5'/%3E%3Crect x='9' y='11' width='22' height='19' rx='4' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M9 17h22' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='25.5' cy='24' r='3.2' fill='%23D9F99D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="tr" href="https://www.isletmestudyo.com/davet.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#4F46E5"/><rect x="9" y="11" width="22" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M9 17h22" stroke="#fff" stroke-width="2.6"/><circle cx="25.5" cy="24" r="3.2" fill="#D9F99D"/></svg>
+      İşletme Stüdyo
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html#ozellikler">Features</a>
+      <a href="index.html#yapay-zeka">AI</a>
+      <a href="index.html#paketler">Pricing</a>
+      <a href="index.html#sss">FAQ</a>
+      <a href="agencies.html">Agencies</a>
+      <a href="contact.html">Contact</a>
+      <a href="../davet.html" class="dil" lang="tr" hreflang="tr">TR</a>
+      <a href="../panel/?lang=en" class="nav-giris">Sign in</a>
+    </nav>
+  </div>
+</header>
+<main>
+<style>
+.davet{max-width:720px;margin:0 auto;padding:56px 20px 72px;text-align:center}
+.davet .hediye{font-size:64px;line-height:1}
+.davet h1{font-family:Outfit,sans-serif;font-size:clamp(30px,6vw,46px);margin:14px 0 10px}
+.davet p.l{color:var(--muted);font-size:18px;margin:0 auto 26px;max-width:560px}
+.kodkutu{display:inline-flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:18px;padding:14px 18px 14px 22px}
+.kodkutu small{display:block;color:#ffffffa0;font-size:12px;text-align:left}
+.kodkutu b{font:700 30px/1.1 Outfit,sans-serif;letter-spacing:3px;color:var(--lime)}
+.kodkutu button{border:0;border-radius:12px;padding:10px 14px;background:#ffffff1f;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.adimlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0;text-align:left}
+.adimlar div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.adimlar b{display:block;margin-bottom:4px}
+.adimlar span{color:var(--muted);font-size:14px}
+.btnlar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btnlar a{display:inline-block;border-radius:14px;padding:14px 22px;font-weight:600;text-decoration:none}
+.btnlar .a1{background:var(--navy);color:#fff}
+.btnlar .a2{background:var(--lime);color:var(--navy)}
+.not{color:var(--muted);font-size:13px;margin-top:22px}
+@media(max-width:700px){.adimlar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="davet">
+  <div class="hediye">🎁</div>
+  <h1>You've been invited to İşletme Stüdyo</h1>
+  <p class="l">Schedule your Instagram posts, let AI write captions and hashtags, and have posts go live on their own. Join with an invite code and get <strong>30 days of Pro free.</strong></p>
+  <div class="kodkutu" id="kodkutu" hidden>
+    <div><small>Your invite code</small><b id="kod"></b></div>
+    <button type="button" id="kopyala">Copy</button>
+  </div>
+  <div class="adimlar">
+    <div><b>1. Get the app</b><span>Install İşletme Stüdyo from Google Play or open the web dashboard on your computer.</span></div>
+    <div><b>2. Sign up</b><span>Create a free account with your email.</span></div>
+    <div><b>3. Enter the code</b><span>When asked "Have an invite code?" on first launch, enter the code and your 30 days of Pro begin.</span></div>
+  </div>
+  <div class="btnlar">
+    <a class="a1" id="play" href="https://play.google.com/store/apps/details?id=com.tgyysl.sosyal_panel">Get it on Google Play</a>
+    <a class="a2" id="web" href="../panel/?lang=en">Start on the web dashboard</a>
+  </div>
+  <p class="not">If you start on the web dashboard, the code is applied automatically. The code can be entered within the first 14 days of membership. <a href="terms.html#davet">Invite program rules</a></p>
+</section>
+<script>
+(function(){
+  var k=(new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,12);
+  if(!k) return;
+  document.getElementById('kod').textContent=k;
+  document.getElementById('kodkutu').hidden=false;
+  document.getElementById('web').href='../panel/?lang=en&davet='+encodeURIComponent(k);
+  document.getElementById('play').href='https://play.google.com/store/apps/details?id=com.tgyysl.sosyal_panel&referrer='+encodeURIComponent('davet='+k);
+  document.getElementById('kopyala').onclick=function(){
+    navigator.clipboard&&navigator.clipboard.writeText(k).then(function(){document.getElementById('kopyala').textContent='Copied ✓';});
+  };
+})();
+</script>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#4F46E5"/><rect x="9" y="11" width="22" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M9 17h22" stroke="#fff" stroke-width="2.6"/><circle cx="25.5" cy="24" r="3.2" fill="#D9F99D"/></svg>
+        İşletme Stüdyo
+      </a>
+      <p>Instagram management app for small businesses.</p>
+    </div>
+    <div>
+      <h4>App</h4>
+      <a href="index.html#ozellikler">Features</a>
+      <a href="index.html#paketler">Pricing</a>
+      <a href="index.html#sss">Frequently asked questions</a>
+      <a href="contact.html">Contact</a>
+      <a href="agencies.html">Agencies</a>
+      <a href="../panel/?lang=en">Web dashboard</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+      <a href="data-deletion.html">Data deletion instructions</a>
+    </div>
+    <p class="legal">© 2026 İşletme Stüdyo. Instagram is a trademark of Meta Platforms, Inc. İşletme Stüdyo is not affiliated with or endorsed by Meta. Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>

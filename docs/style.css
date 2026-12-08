@@ -72,3 +72,6 @@ th{background:#ECEBF3;font-weight:600}
 .nav a.nav-giris{background:var(--lime);color:var(--navy);font-weight:600}
 .nav a.nav-giris:hover{background:#ecfccb;color:var(--navy)}
 @media(max-width:700px){.nav a.nav-giris{order:-1}}
+.nav a.dil{border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:13px;letter-spacing:.04em;padding:6px 10px}
+.nav a.dil:hover{border-color:var(--lime);color:var(--lime)}
+@media(max-width:700px){.nav a.dil{order:-1}}
