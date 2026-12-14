@@ -2,6 +2,10 @@ name: APK Derle
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '.github/workflows/artifact-temizle.yml'
+      - '.github/workflows/build.yml'
   workflow_dispatch: {}
 jobs:
   build:

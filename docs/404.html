@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online randevu · İşletme Stüdyo</title>
+<meta name="description" content="İşletmeden online randevu alın: işlemi seçin, size uygun gün ve saati seçin, adınız ve telefonunuzla randevunuzu oluşturun.">
+<meta name="theme-color" content="#1F1B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234F46E5'/%3E%3Crect x='9' y='11' width='22' height='19' rx='4' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M9 17h22' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='25.5' cy='24' r='3.2' fill='%23D9F99D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F1B2E;--purple:#4F46E5;--purple-d:#4338CA;--lime:#D9F99D;--bg:#F4F4F7;--ink:#1F1B2E;--muted:#5B5870;--card:#fff;--line:#E2E1EA;--err:#C2410C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff;padding:28px 0 22px}
+.top .tur{display:inline-block;background:var(--lime);color:var(--navy);font-weight:600;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.top h1{font-size:clamp(30px,7vw,42px)}
+.top p{margin:8px 0 0;color:#cfcbe3;font-size:15px}
+.top a{color:#fff}
+</style>
+<header class="top"><div class="wrap" id="ust">
+  <span class="tur">Online randevu</span>
+  <h1 id="i-ad">Yükleniyor…</h1>
+  <p id="i-bilgi"></p>
+</div></header>
+
+<style>
+main{padding:18px 0 40px}
+.adim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.adim h2{font-size:20px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.adim h2 span{width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.adim.kapali{opacity:.5;pointer-events:none}
+.hiz{display:grid;gap:8px}
+.hiz button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;color:var(--ink)}
+.hiz button small{color:var(--muted);font-size:14px}
+.hiz button b{font-weight:600}
+.hiz button .f{grid-row:1/3;grid-column:2;align-self:center;font-weight:600}
+.hiz button[aria-pressed=true]{border-color:var(--purple);background:#EEF0FF}
+.gunler{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.gunler button{flex:none;scroll-snap-align:start;width:64px;height:68px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;line-height:1.15;padding:6px 0}
+.gunler button b{font-size:20px}
+.gunler button small{font-size:12px;color:var(--muted)}
+.gunler button[disabled]{opacity:.35;cursor:not-allowed}
+.gunler button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.gunler button[aria-pressed=true] small{color:#e0e0ff}
+.saatler{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.saatler button{min-height:46px;border-radius:12px;border:1.5px solid var(--purple);background:#fff;color:var(--purple-d);font-weight:600}
+.saatler button[aria-pressed=true]{background:var(--purple);color:#fff}
+.not{color:var(--muted);font-size:14px;margin:4px 0 0}
+</style>
+<main class="wrap" id="ana" hidden>
+  <section class="adim" id="a1">
+    <h2><span>1</span>İşlem seçin</h2>
+    <div class="hiz" id="hizmetler"></div>
+  </section>
+  <section class="adim kapali" id="a2">
+    <h2><span>2</span>Gün seçin</h2>
+    <div class="gunler" id="gunler"></div>
+  </section>
+  <section class="adim kapali" id="a3">
+    <h2><span>3</span>Saat seçin</h2>
+    <div class="saatler" id="saatler"></div>
+    <p class="not" id="saat-not"></p>
+  </section>
+
+<style>
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input[type=text],input[type=tel]{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+.onay{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.onay input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--purple)}
+details{font-size:13px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--purple-d)}
+.ozet{background:#EEF0FF;border-radius:12px;padding:12px 14px;font-weight:600}
+.git{background:var(--purple);color:#fff;border:0;border-radius:14px;min-height:52px;font-weight:600}
+.git[disabled]{opacity:.6}
+.hata{color:var(--err);font-size:14px;margin:0}
+</style>
+  <section class="adim kapali" id="a4">
+    <h2><span>4</span>Bilgileriniz</h2>
+    <form id="form" novalidate>
+      <div class="ozet" id="ozet"></div>
+      <label>Ad soyad<input type="text" id="ad" autocomplete="name" required maxlength="60"></label>
+      <label>Cep telefonu<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="0534 444 44 44" required></label>
+      <label class="onay"><input type="checkbox" id="kvkk"><span>Kişisel verilerimin randevu amacıyla işlenmesine ilişkin aydınlatma metnini okudum.</span></label>
+      <details><summary>Aydınlatma metni</summary>
+        <p>Adınız, telefon numaranız ve seçtiğiniz işlem; randevunuzu oluşturmak, hatırlatmak ve işletmenin hizmet kaydını tutmak amacıyla
+        <b id="kvkk-ad">işletme</b> tarafından veri sorumlusu sıfatıyla işlenir. Veriler, randevu sistemi altyapısını sağlayan İşletme Stüdyo
+        sunucularında saklanır ve bu amaç dışında üçüncü kişilerle paylaşılmaz. 6698 sayılı KVKK'nın 11. maddesindeki haklarınız için işletmeyle iletişime geçebilirsiniz.</p>
+      </details>
+      <p class="hata" id="hata" hidden></p>
+      <button class="git" id="gonder" type="submit">Randevuyu oluştur</button>
+    </form>
+  </section>
+</main>
+
+<style>
+.durum{padding:28px 0 48px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.kart h2{font-size:26px;margin-bottom:8px}
+.kart .buyuk{font-size:20px;font-weight:600;margin:12px 0}
+.kart a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:12px;background:var(--purple);color:#fff;text-decoration:none;font-weight:600;margin:6px 8px 0 0}
+.kart a.btn.ik{background:#fff;color:var(--purple-d);border:1.5px solid var(--purple)}
+.tik{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+footer a{color:var(--purple-d)}
+</style>
+<section class="wrap durum" id="durum" hidden><div class="kart" id="durum-kart"></div></section>
+<footer><a href="/">İşletme Stüdyo</a> ile online randevu</footer>
+
+<script>
+{
+const SB = 'https://oajewkkrhwoosjbrfgkj.supabase.co';
+const KEY = 'sb_publishable_5WaD5KmquuhaiEFrb0MSag_4iJKNRHW';
+const SAAT = 3 * 3600e3; // Türkiye UTC+3 (yaz saati yok)
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const dkSaat = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const sureYaz = d => d < 60 ? d + ' dk' : (d % 60 ? Math.floor(d / 60) + ' sa ' + (d % 60) + ' dk' : d / 60 + ' sa');
+const tl = n => Number(n || 0).toLocaleString('tr-TR', {maximumFractionDigits: 0}) + ' ₺';
+const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUN = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+const GUN_UZUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const SEKTOR = {kuafor:'Kuaför',berber:'Berber',guzellik:'Güzellik merkezi',dis:'Diş polikliniği',klinik:'Klinik',hastane:'Özel hastane',
+  veteriner:'Veteriner',diyetisyen:'Diyetisyen',psikolog:'Psikolog',fizyoterapi:'Fizyoterapi',spor:'Spor stüdyosu',diger:''};
+
+async function rpc(ad, params) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + ad, {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify(params)
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || 'Bağlantı hatası, lütfen tekrar deneyin');
+  return j;
+}
+
+function telDuzelt(t) {
+  let d = String(t || '').replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('90')) d = d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return d.length === 10 ? '0' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8) : null;
+}
+
+function durumGoster(html) {
+  $('ana').hidden = true;
+  $('durum').hidden = false;
+  $('durum-kart').innerHTML = html;
+}
+
+function bulunamadi() {
+  document.title = 'Sayfa bulunamadı · İşletme Stüdyo';
+  $('i-ad').textContent = 'Sayfa bulunamadı';
+  $('i-bilgi').textContent = '';
+  durumGoster('<h2>Bu adreste bir işletme yok</h2><p>Linki kontrol edin ya da işletmeden güncel randevu linkini isteyin.</p><a class="btn" href="/">Ana sayfaya git</a>');
+}
+
+const parca = location.pathname.split('/').filter(Boolean);
+const slug = decodeURIComponent(parca[0] || '').toLowerCase();
+let isl = null, hizmet = null, gun = null, saat = null;
+
+// İstanbul takvimine göre bugünün UTC gece yarısı
+const simdiIst = new Date(Date.now() + SAAT);
+const bugun = Date.UTC(simdiIst.getUTCFullYear(), simdiIst.getUTCMonth(), simdiIst.getUTCDate());
+
+function adimAc(n) {
+  for (let i = 2; i <= 4; i++) $('a' + i).classList.toggle('kapali', i > n);
+}
+
+function hizmetleriCiz() {
+  $('hizmetler').innerHTML = isl.hizmetler.map((h, i) =>
+    `<button type="button" data-i="${i}" aria-pressed="${hizmet === h}"><b>${esc(h.ad)}</b><span class="f">${Number(h.fiyat) > 0 ? tl(h.fiyat) : ''}</span><small>${sureYaz(h.sure)}</small></button>`
+  ).join('') || '<p class="not">Bu işletme henüz online randevuya hizmet eklememiş.</p>';
+}
+
+function gunleriCiz() {
+  const kapali = isl.kapali_gunler || [];
+  let h = '';
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(bugun + i * 864e5);
+    const iso = d.getUTCDay() === 0 ? 7 : d.getUTCDay();
+    const kap = kapali.includes(iso);
+    h += `<button type="button" data-t="${d.getTime()}" ${kap ? 'disabled aria-label="Kapalı"' : ''} aria-pressed="${gun === d.getTime()}"><small>${i === 0 ? 'Bugün' : i === 1 ? 'Yarın' : GUN[d.getUTCDay()]}</small><b>${d.getUTCDate()}</b><small>${AY[d.getUTCMonth()].slice(0, 3)}</small></button>`;
+  }
+  $('gunler').innerHTML = h;
+}
+
+function ymd(t) { const d = new Date(t); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+function dk(s) { const p = s.split(':'); return +p[0] * 60 + +p[1]; }
+
+async function saatleriCiz() {
+  $('saatler').innerHTML = '';
+  $('saat-not').textContent = 'Uygun saatler yükleniyor…';
+  const istenenGun = gun;
+  let dolu = [];
+  try {
+    dolu = await rpc('rv_link_dolu', {p_slug: slug, p_gun: ymd(gun)});
+  } catch (e) { $('saat-not').textContent = e.message; return; }
+  if (istenenGun !== gun) return;
+  const araliklar = (dolu || []).map(r => [(Date.parse(r.baslangic) + SAAT - gun) / 6e4, (Date.parse(r.bitis) + SAAT - gun) / 6e4]);
+  const ac = dk(isl.acilis), kp = dk(isl.kapanis), adim = isl.aralik, sure = hizmet.sure;
+  const simdiDk = (Date.now() + SAAT - gun) / 6e4;
+  const liste = [];
+  for (let m = ac; m + sure <= kp; m += adim) {
+    if (m <= simdiDk + 5) continue;
+    if (araliklar.some(a => a[0] < m + sure && m < a[1])) continue;
+    liste.push(m);
+  }
+  $('saatler').innerHTML = liste.map(m => `<button type="button" data-m="${m}" aria-pressed="${saat === m}">${dkSaat(m)}</button>`).join('');
+  $('saat-not').textContent = liste.length
+    ? `${hizmet.ad} ${sureYaz(sure)} sürer; listede sadece bu süreye uygun boş saatler var.`
+    : 'Bu gün için uygun saat kalmadı. Başka bir gün seçin.';
+}
+
+function ozetYaz() {
+  const d = new Date(gun);
+  $('ozet').textContent = `${hizmet.ad} · ${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${GUN_UZUN[d.getUTCDay()]} · ${dkSaat(saat)}–${dkSaat(saat + hizmet.sure)}`;
+}
+
+$('hizmetler').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  hizmet = isl.hizmetler[+b.dataset.i];
+  saat = null;
+  hizmetleriCiz(); adimAc(2);
+  if (gun !== null) { saatleriCiz(); adimAc(3); }
+  $('a2').scrollIntoView({behavior: 'smooth', block: 'start'});
+};
+$('gunler').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  gun = +b.dataset.t; saat = null;
+  gunleriCiz(); adimAc(3); saatleriCiz();
+  $('a3').scrollIntoView({behavior: 'smooth', block: 'start'});
+};
+$('saatler').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  saat = +b.dataset.m;
+  [...$('saatler').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  ozetYaz(); adimAc(4);
+  $('a4').scrollIntoView({behavior: 'smooth', block: 'start'});
+};
+$('tel').onblur = () => { const t = telDuzelt($('tel').value); if (t) $('tel').value = t; };
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const hata = m => { $('hata').textContent = m; $('hata').hidden = !m; };
+  const ad = $('ad').value.trim();
+  const tel = telDuzelt($('tel').value);
+  if (ad.length < 2) return hata('Lütfen adınızı ve soyadınızı yazın.');
+  if (!tel || !tel.startsWith('05')) return hata('Lütfen cep telefonunuzu yazın. Örnek: 0534 444 44 44 (+90 ya da 534 ile de yazabilirsiniz)');
+  if (!$('kvkk').checked) return hata('Devam etmek için aydınlatma metnini onaylayın.');
+  hata('');
+  $('gonder').disabled = true; $('gonder').textContent = 'Gönderiliyor…';
+  const baslangic = `${ymd(gun)}T${dkSaat(saat)}:00+03:00`;
+  try {
+    await rpc('rv_link_randevu_al', {p_slug: slug, p_baslangic: baslangic, p_ad: ad, p_telefon: tel, p_hizmet_id: hizmet.id});
+    const d = new Date(gun);
+    const bas = new Date(Date.parse(baslangic)), bit = new Date(bas.getTime() + hizmet.sure * 6e4);
+    const gcal = t => t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const takvim = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(isl.ad + ' · ' + hizmet.ad)
+      + '&dates=' + gcal(bas) + '/' + gcal(bit) + (isl.adres ? '&location=' + encodeURIComponent(isl.adres) : '');
+    const telIsl = telDuzelt(isl.telefon);
+    durumGoster(`<div class="tik"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F1B2E" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h2>Randevunuz alındı</h2>
+      <p class="buyuk">${esc(isl.ad)}<br>${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${GUN_UZUN[d.getUTCDay()]} · ${dkSaat(saat)}<br>${esc(hizmet.ad)} (${sureYaz(hizmet.sure)})</p>
+      <p>${esc(ad)} · ${esc(tel)}</p>
+      <a class="btn" href="${takvim}" target="_blank" rel="noopener">Takvime ekle</a>
+      ${telIsl ? `<a class="btn ik" href="tel:${telIsl.replace(/\s/g, '')}">İşletmeyi ara · ${esc(telIsl)}</a>` : ''}
+      <p class="not" style="margin-top:14px">Gelemeyecekseniz lütfen işletmeye haber verin.</p>`);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } catch (err) {
+    hata(err.message);
+    $('gonder').disabled = false; $('gonder').textContent = 'Randevuyu oluştur';
+    if (/doldu/.test(err.message)) { saat = null; adimAc(3); saatleriCiz(); }
+  }
+};
+
+async function basla() {
+  if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(slug) || parca.length > 1) return bulunamadi();
+  try {
+    isl = await rpc('rv_link_bilgi', {p_slug: slug});
+  } catch (e) {
+    $('i-ad').textContent = 'Bağlantı hatası';
+    return durumGoster(`<h2>Sayfa yüklenemedi</h2><p>${esc(e.message)}</p><a class="btn" href="">Tekrar dene</a>`);
+  }
+  if (!isl) return bulunamadi();
+  document.title = isl.ad + ' · Online randevu';
+  $('i-ad').textContent = isl.ad;
+  $('kvkk-ad').textContent = isl.ad;
+  const telIsl = telDuzelt(isl.telefon);
+  $('i-bilgi').innerHTML = [SEKTOR[isl.sektor], isl.adres && esc(isl.adres), telIsl && `<a href="tel:${telIsl.replace(/\s/g, '')}">${esc(telIsl)}</a>`,
+    `${isl.acilis}–${isl.kapanis}`].filter(Boolean).join(' · ');
+  if (!isl.aktif) {
+    return durumGoster(`<h2>Online randevu şu an kapalı</h2><p>Randevu için lütfen işletmeyi arayın.</p>${telIsl ? `<a class="btn" href="tel:${telIsl.replace(/\s/g, '')}">${esc(telIsl)}</a>` : ''}`);
+  }
+  $('ana').hidden = false;
+  hizmetleriCiz();
+  gunleriCiz();
+  if (isl.hizmetler.length === 1) { hizmet = isl.hizmetler[0]; hizmetleriCiz(); adimAc(2); }
+}
+basla();
+}
+</script>
+</body>
+</html>

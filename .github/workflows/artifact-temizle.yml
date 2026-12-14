@@ -1,0 +1,30 @@
+name: Eski APK dosyalarını sil
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/artifact-temizle.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        id: sil
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const hepsi = await github.paginate(github.rest.actions.listArtifactsForRepo, { owner, repo, per_page: 100 });
+            let adet = 0, bayt = 0;
+            for (const a of hepsi) {
+              await github.rest.actions.deleteArtifact({ owner, repo, artifact_id: a.id });
+              adet++; bayt += a.size_in_bytes;
+            }
+            const ozet = `${adet} eski APK/artifact silindi, ${(bayt / 1048576).toFixed(1)} MB yer açıldı`;
+            core.info(ozet);
+            core.setOutput("ozet", ozet);
